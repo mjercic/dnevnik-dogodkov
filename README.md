@@ -40,7 +40,7 @@ Tukaj v README (ikona svinčnika) izpolnite tabelo:
 
 | Napaka | Vzrok | Popravek | Kako sem preveril |
 | --- | --- | --- | --- |
-| 1 | | | |
+| 1 | napačen DOM selektor | predpona selektorja (sigil) ".seznam" (class) → "#seznam" (ID) | DevTools Console: brez TypeError na seznam.replaceChildren() |
 | 2 | | | |
 | 3 | | | |
 
