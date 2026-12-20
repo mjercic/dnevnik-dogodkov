@@ -6,12 +6,13 @@
 const KLJUC = 'dogodki-vajaA';   // ime zapisa v localStorage
 
 // Elementi strani (DOM), ki jih potrebujemo
-const obrazec = document.querySelector('#obrazec');
-const poljeNaziv = document.querySelector('#naziv');
-const poljeDatum = document.querySelector('#datum');
-const seznam = document.querySelector('#seznam');
-const stevec = document.querySelector('#stevec');
-const prazno = document.querySelector('#prazno');
+const obrazec       = document.querySelector('#obrazec');
+const poljeNaziv    = document.querySelector('#naziv');
+const poljeLokacija = document.querySelector('#lokacija');
+const poljeDatum    = document.querySelector('#datum');
+const seznam        = document.querySelector('#seznam');
+const stevec        = document.querySelector('#stevec');
+const prazno        = document.querySelector('#prazno');
 
 // Stanje: ob zagonu ga preberemo iz brskalnika
 let dogodki = nalozi();
@@ -28,7 +29,7 @@ function shrani() {
 }
 
 function dodajDogodek(naziv, datum) {
-  const dogodek = { id: Date.now(), naziv, datum };
+  const dogodek = { id: Date.now(), naziv, datum, lokacija };
   dogodki.push(dogodek);
   shrani();
   return dogodek;
@@ -54,7 +55,8 @@ function prikazi() {
     const vrstica = document.createElement('li');
 
     const besedilo = document.createElement('span');
-    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv}`;   // textContent: vnos ostane besedilo
+    const lokacija = d.lokacija ? ` (${d.lokacija})` : '';
+    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv} ${lokacija}`;   // textContent: vnos ostane besedilo
 
     const gumb = document.createElement('button');
     gumb.type = 'button';
@@ -76,7 +78,7 @@ function prikazi() {
 // Dogodek → funkcija → sprememba DOM
 obrazec.addEventListener('submit', (e) => {
   e.preventDefault();                       // brez tega bi brskalnik poslal obrazec in osvežil stran
-  dodajDogodek(poljeNaziv.value.trim(), poljeDatum.value);
+  dodajDogodek(poljeNaziv.value.trim(), poljeDatum.value, poljeLokacija.value.trim());
   obrazec.reset();
   poljeNaziv.focus();
   prikazi();
