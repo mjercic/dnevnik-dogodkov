@@ -28,7 +28,7 @@ function shrani() {
   localStorage.setItem(KLJUC, JSON.stringify(dogodki));
 }
 
-function dodajDogodek(naziv, datum) {
+function dodajDogodek(naziv, datum, lokacija) {
   const dogodek = { id: Date.now(), naziv, datum, lokacija };
   dogodki.push(dogodek);
   shrani();
@@ -56,7 +56,7 @@ function prikazi() {
 
     const besedilo = document.createElement('span');
     const lokacija = d.lokacija ? ` (${d.lokacija})` : '';
-    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv} ${lokacija}`;   // textContent: vnos ostane besedilo
+    besedilo.textContent = `${lepDatum(d.datum)} – ${d.naziv}${lokacija}`;   // textContent: vnos ostane besedilo
 
     const gumb = document.createElement('button');
     gumb.type = 'button';
