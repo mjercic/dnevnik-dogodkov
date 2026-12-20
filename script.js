@@ -24,7 +24,7 @@ function nalozi() {
 
 // localStorage hrani samo besedilo, zato seznam pretvorimo v JSON.
 function shrani() {
-  localStorage.setItem(KLJUC, dogodki);
+  localStorage.setItem(KLJUC, JSON.stringify(dogodki));
 }
 
 function dodajDogodek(naziv, datum) {
@@ -48,7 +48,8 @@ function lepDatum(iso) {
 // Iz stanja nariše seznam: urejen po datumu, najprej najzgodnejši.
 function prikazi() {
   seznam.replaceChildren();
-  const urejeni = [...dogodki].sort((a, b) => a.naziv.localeCompare(b.naziv));
+  // const urejeni = [...dogodki].sort((a, b) => a.naziv.localeCompare(b.naziv));  // urejanje po nazivu, asc
+  const urejeni = [...dogodki].sort((a, b) => b.datum.localeCompare(a.datum));  // urejanje po datumu, desc
 
   for (const d of urejeni) {
     const vrstica = document.createElement('li');
