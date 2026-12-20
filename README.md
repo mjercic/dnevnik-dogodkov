@@ -42,8 +42,7 @@ Tukaj v README (ikona svinčnika) izpolnite tabelo:
 | --- | --- | --- | --- |
 | 1 | napačen DOM selektor | predpona selektorja (sigil) ".seznam" (class) → "#seznam" (ID) | DevTools Console: brez TypeError na seznam.replaceChildren() |
 | 2 | manjkajoč JSON.stringify(dogodki) v shrani(), zaradi česar se je v localStorage shranil "[object Object]" namesto veljavnega JSON-a | poziv JSON.stringify(dogodki) | dodajanje dogodkov je pričelo delovati |
-|  | | pogoj za sortiranje v funkciji prikazi() spremenjen iz dogodek.naziv v dodgodek.datum | dodani dogodki so si pričeli slediti v kronološkem vrstnem redu glede na vnešen datum in ne vrstni red samega vnosa podatkov |
-| 3 | | | |
+| 3 | seznam dogodkov se je v funkciji prikazi() sortiral po .naziv namesto .datum atributu | spremenjeno iz dogodek.naziv v dodgodek.datum | dodani dogodki so si pričeli slediti v kronološkem vrstnem redu glede na vnešen datum in ne vrstni red samega vnosa podatkov |
 
 Če ste uporabljali AI, dodajte kratek **dnevnik rabe AI**: datum, orodje, povzetek poziva, kaj ste prevzeli in kako ste preverili.
 
